@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Befikr prototype</title>
+<meta name="claude:search" content="A clickable phone prototype for Befikr, a night-drop ride service with verified women drivers that offices and colleges book for women. Visitors tap through the rider journey from booking to safe arrival, then switch to the HR view with a live drop list and a monthly safety report. Black page, white type, soft pink highlights and a handwritten accent, like an app demo or product walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, first person, like her Instagram carousel
+   IDEA: a phone you hand someone across the table and say "try it"
+   PICTURE: a working phone prototype, tappable, centre of the first screen
+   COLOUR and TYPE: black ground, white ink, soft pink #F4B6C7; Chewy wordmark, Kalam handwritten notes, Inter UI
+   LAYOUT: wordmark band, phone beside the journey list, then HR view, then the ask */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--pink:#F4B6C7;--pinks:#FCE7EE;--mute:#9a9a9a;--card:#141414;--line:#2a2a2a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hand{font-family:Kalam,cursive}
+.hl{background:var(--pink);color:#111;padding:0 .3em;border-radius:3px;display:inline-block;transform:rotate(-1deg)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:8px}
+.mark{font-family:Chewy,Inter,sans-serif;font-size:clamp(56px,9vw,104px);line-height:.95;letter-spacing:.03em;margin:0}
+.lede{font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin:10px 0 0;max-width:640px}
+.tabs{display:flex;gap:8px;background:var(--card);padding:6px;border-radius:40px}
+.tabs button{border:0;background:transparent;color:var(--ink);padding:10px 20px;border-radius:30px;font-weight:600;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--pink);color:#111}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap top">
+    <div>
+      <h1 class="mark">BEFIKR</h1>
+      <p class="lede hand">Night drops by <span class="hl">verified women drivers</span>, booked by <span class="hl">your office</span>. Har Safar, Befikr.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Prototype view">
+      <button role="tab" id="t-rider" aria-selected="true" data-view="rider">Rider view</button>
+      <button role="tab" id="t-hr" aria-selected="false" data-view="hr">HR view</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.phone{width:100%;max-width:350px;margin:0 auto;aspect-ratio:390/820;background:#1c1c1c;border-radius:46px;padding:12px;box-shadow:0 30px 80px rgba(244,182,199,.12),0 0 0 1px #333}
+.scr{position:relative;width:100%;height:100%;background:#fff;color:#141414;border-radius:36px;overflow:hidden;font-size:15px}
+.sb{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
+.pg{position:absolute;inset:38px 0 62px;padding:6px 18px 16px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s}
+.pg.on{opacity:1;visibility:visible}
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center;font-size:12px;color:#999;font-weight:600;background:#fff}
+.nav b{color:#141414}
+.tg{font-size:11px;color:#8a8a8a;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.scr h2{font-size:25px;line-height:1.15;margin:2px 0 4px;letter-spacing:-.01em}
+.sub{color:#666;margin:0 0 12px}
+.c{border-radius:16px;padding:14px;margin-bottom:11px}
+.pk{background:var(--pinks)}.ln{border:1.5px solid #ececec}.dk{background:#141414;color:#fff}
+.row{display:flex;align-items:center;gap:12px}
+.bg{font-size:17px;font-weight:700}
+.mu{color:#777;font-size:13px}
+.btn{display:flex;width:100%;border:0;border-radius:28px;min-height:50px;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-bottom:10px}
+.b-dk{background:#141414;color:#fff}.b-out{background:#fff;color:#141414;border:2px solid #141414}.b-ok{background:#1E7A4C;color:#fff}
+.b-sos{background:#D94848;color:#fff;flex-direction:column;min-height:62px;font-size:20px}
+.b-sos small{font-size:11px;font-weight:600}
+.dot{width:40px;height:40px;border-radius:20px;background:var(--pink);display:grid;place-items:center;flex:none}
+.dot svg{width:20px;height:20px}
+.plate{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.06em;border:2.5px solid #141414;border-radius:9px;padding:4px 12px;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.tick{width:24px;height:24px;border-radius:12px;background:#fff;border:2px solid #141414;color:transparent;display:grid;place-items:center;font-size:13px;flex:none}
+.chip{border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.ok{background:#DDF2E6;color:#1E7A4C}.go{background:var(--pinks);color:#A8365C}.wr{background:#FFEFD2;color:#A36200}.wt{background:#f0f0f0;color:#666}
+.map{height:220px;border-radius:16px;background:#f2f2f2;position:relative;overflow:hidden;margin:8px 0 12px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.eta{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:14px;padding:5px 12px;font-weight:700;font-size:13px}
+#car{offset-path:path("M50 30 V50 H150 V130 H245 V178");animation:drive 9s linear infinite}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
+.kp .c{margin:0}.kp b{display:block;font-size:24px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:#555}
+.bar span:first-child{width:118px;flex:none}
+.bar i{display:block;height:18px;background:#141414;border-radius:5px}
+.toast{position:absolute;left:12px;right:12px;top:46px;background:#141414;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;z-index:5}
+.toast.on{transform:none;opacity:1;visibility:visible}
+</style>
+<style>
+.side h3{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 16px;text-wrap:balance}
+.side p{color:#cfcfcf;max-width:520px}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.steps button{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;display:flex;gap:14px;align-items:center}
+.steps button[aria-current=true]{border-color:var(--pink);background:#1d1417}
+.steps em{font-style:normal;color:var(--pink);font-weight:700;width:22px;flex:none}
+.note{font-family:Kalam,cursive;font-size:22px;line-height:1.35;margin:20px 0 0;color:#fff}
+.ctrl{display:flex;gap:10px;margin-top:18px}
+.ctrl button{min-height:48px;padding:0 22px;border-radius:26px;border:1.5px solid var(--pink);background:transparent;color:var(--ink);font-weight:600}
+.ctrl button.pri{background:var(--pink);color:#111;border-color:var(--pink)}
+.ctrl button:disabled{opacity:.35;cursor:default}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px}}
+</style>
+<main class="band">
+  <div class="wrap stage">
+    <div class="phone" aria-label="Befikr app prototype">
+      <div class="scr" id="scr">
+        <div class="sb"><span>10:30</span><span>4G · 82%</span></div>
+        <div class="toast" id="toast" role="status"></div>
+        <div id="pages"></div>
+        <div class="nav" id="nav"></div>
+      </div>
+    </div>
+    <section class="side" aria-live="polite">
+      <h3 id="sideH"></h3>
+      <p id="sideP"></p>
+      <ol class="steps" id="steps"></ol>
+      <div class="ctrl">
+        <button id="prev">Back</button>
+        <button id="next" class="pri">Next screen</button>
+      </div>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+</main>
+
+<style>
+.ask{border-top:1px solid var(--line)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ask h3{font-family:Kalam,cursive;font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1.25;margin:0}
+.ask ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.ask li{background:var(--card);border-radius:14px;padding:14px 18px}
+.ask li b{color:var(--pink);display:block}
+.foot{color:var(--mute);font-size:13px;padding-top:0}
+@media(max-width:820px){.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ask">
+  <div class="wrap">
+    <h3>Would you book your next late ride with <span style="font-family:Chewy">BEFIKR</span>? Tell me your <span class="hl">next late trip</span>.</h3>
+    <ul>
+      <li><b>Date and time</b>When do you next travel home after 8 PM?</li>
+      <li><b>From and to</b>Office or college, and where you live.</li>
+      <li><b>Your office or college</b>Would you want them to offer Befikr? Which one?</li>
+    </ul>
+  </div>
+</section>
+<footer class="band foot"><div class="wrap">Prototype for customer feedback by Priyambika Malhotra, FORE School of Management. Names, routes and numbers are sample data. No rides are booked from this page.</div></footer>
+
+<script>
+{
+const I={
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+ desk:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="#A36200" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c.8-3.8 3.4-5.5 6.5-5.5s5.7 1.7 6.5 5.5M15.5 14.6c2.8-.3 5 1.2 6 4.4"/></svg>'
+};
+const navBar=on=>['Home','Rides','Safety','Profile'].map(t=>t===on?`<b>${t}</b>`:`<span>${t}</span>`).join('');
+
+const R=[
+ {id:'booked',nav:'Home',h:'Her office has already booked tonight\'s drop',p:'No hunting for a cab at 10:30 PM. Pickup, route and distance are shown upfront, and the company pays.',note:'"Paid by your company" is the line people notice first.',
+  html:`<div class="tg">Befikr · Rider</div><h2>Namaste, Ananya</h2><p class="sub">Your drop for tonight is booked</p>
+  <div class="c pk"><div class="tg" style="color:#A8365C">Tonight · 10:45 PM pickup</div>
+   <div class="row" style="margin-top:10px"><div class="dot" style="width:30px;height:30px;background:#fff">${I.pin}</div><div><div class="bg">Cyber City, Tower B</div><div class="mu">Gurugram</div></div></div>
+   <div style="border-left:3px dashed #141414;height:16px;margin:4px 0 4px 14px"></div>
+   <div class="row"><div class="dot" style="width:30px;height:30px;background:#fff">${I.home}</div><div><div class="bg">Home, Sector 56</div><div class="mu">About 25 min · 11 km</div></div></div></div>
+  <div class="c dk"><div class="bg">Paid by your company</div><div style="opacity:.8;font-size:14px">Nothing to pay. Just get in.</div></div>
+  <div class="c ln"><div class="row" style="margin-bottom:10px"><div class="dot">${I.shield}</div>Woman driver, verified and trained</div><div class="row"><div class="dot">${I.desk}</div>Safety desk watches your ride</div></div>
+  <button class="btn b-dk" data-go="1">See my driver</button>`},
+ {id:'driver',nav:'Rides',h:'Check her face, check the plate, then share the PIN',p:'The number plate is shown large so it is easy to read in the dark. Wrong car? She reports it and does not board.',note:'Try tapping the checklist.',
+  html:`<div class="tg">Befikr · 10:38 PM</div><h2>Your driver</h2><p class="sub">Arriving in 7 min</p>
+  <div class="c ln"><div class="row"><div class="dot" style="width:62px;height:62px;border-radius:31px"><span style="width:30px;height:30px;display:block">${I.user}</span></div>
+   <div><div class="bg" style="font-size:19px">Sunita Yadav</div><div class="mu">4.9 ★ · 1,240 rides</div><span class="chip ok">✓ Verified</span></div></div>
+   <div style="margin-top:12px">White Tata Tigor EV</div><div class="plate">HR 26 EV 4821</div></div>
+  <div class="c pk"><div class="bg">Before you get in</div>
+   <label class="chk"><input type="checkbox" class="ck" hidden><span class="tick">✓</span>Number plate matches</label>
+   <label class="chk"><input type="checkbox" class="ck" hidden><span class="tick">✓</span>Her face matches the photo</label>
+   <label class="chk"><input type="checkbox" class="ck" hidden><span class="tick">✓</span>Then share your PIN</label></div>
+  <p style="text-align:center;margin:4px 0 10px"><span class="mu">Ride PIN</span> <b style="font-size:28px;letter-spacing:.2em;margin-left:6px">7392</b></p>
+  <button class="btn b-dk" data-go="2">I'm in the car</button>
+  <button class="btn b-out" data-toast="Reported. Don't board. The safety desk is calling you now.">Wrong car? Report it</button>`},
+ {id:'live',nav:'Safety',h:'A real person at the safety desk watches every ride',p:'Live route, ETA, and her family can see the trip. SOS sends one alert to the desk, police and family together.',note:'Hold SOS to try it, or simulate a route change.',
+  html:`<div class="tg">Befikr · 10:52 PM</div><h2>On the way home</h2>
+  <div class="map"><svg viewBox="0 0 300 220" preserveAspectRatio="none"><g stroke="#e2e2e2" stroke-width="10"><path d="M50 0V220M150 0V220M245 0V220M0 50H300M0 130H300M0 190H300"/></g>
+   <path d="M50 30 V50 H150 V130 H245 V178" fill="none" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+   <circle cx="50" cy="30" r="7" fill="#141414"/><circle cx="245" cy="182" r="9" fill="#D94848"/>
+   <circle id="car" r="11" fill="#F4B6C7" stroke="#141414" stroke-width="3"/></svg>
+   <div class="eta">ETA 11:10 PM · 6 km</div></div>
+  <div class="c pk row"><div class="dot" style="background:#fff">${I.desk}</div><div><div class="bg" style="font-size:16px">Safety desk is watching</div><div class="mu">On route · last check 10:51 PM</div></div></div>
+  <div class="c ln row"><div class="dot" style="background:#fff;border:1px solid #eee">${I.people}</div>Live trip shared with Maa</div>
+  <button class="btn b-sos" id="sos">SOS<small>Hold 2 sec · desk, police and family</small></button>
+  <button class="btn b-out" data-go="3">Simulate a route change</button>`},
+ {id:'alert',nav:'Safety',h:'Car leaves the route? The desk checks in within a minute',p:'The desk calls the driver first, then messages her. No reply in 60 seconds means a call to her and her family.',note:'Sab theek hai? is how a friend would ask.',
+  html:`<div class="tg">Befikr · 10:56 PM</div><h2>Sab theek hai?</h2>
+  <div class="c" style="background:#FFF4DF;margin-top:8px"><div class="row bg" style="color:#A36200"><span style="width:22px;height:22px;display:block">${I.warn}</span>Route change noticed</div>
+   <p style="margin:8px 0 0;line-height:1.45">Your car left the planned route near Golf Course Road. We called Sunita: she took a detour to avoid a jam.</p></div>
+  <div class="c ln row"><div class="dot">${I.desk}</div><div><div class="bg" style="font-size:16px">Neha, safety desk</div><div class="mu">Reply in <b id="cd">60</b> sec or I'll call you.</div></div></div>
+  <div style="height:8px"></div>
+  <button class="btn b-ok" data-go="4">I'm fine, continue</button>
+  <button class="btn b-out" data-toast="Calling you now. Neha is on the line.">Call me now</button>
+  <button class="btn b-sos" style="min-height:50px;font-size:18px" data-toast="SOS sent to the safety desk, police and Maa.">SOS</button>`},
+ {id:'home',nav:'Rides',h:'And Maa knows she is home safe',p:'Safe arrival is confirmed and shared automatically, with a short trip summary and a one-tap rating.',note:'The rating feeds driver quality.',
+  html:`<div class="tg">Befikr · 11:09 PM</div>
+  <div class="dot" style="width:104px;height:104px;border-radius:52px;margin:22px auto 14px"><span style="width:52px;height:52px;display:block">${I.home}</span></div>
+  <h2 style="text-align:center">Pahunch gaye!</h2><p class="sub" style="text-align:center">Drop confirmed at 11:09 PM.<br>Maa has been told.</p>
+  <div class="c pk"><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu">Trip</span><b>24 min · 11.4 km</b></div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu">Driver</span><b>Sunita · HR 26 EV 4821</b></div><div class="row" style="justify-content:space-between"><span class="mu">Alerts</span><b>1 · resolved</b></div></div>
+  <p class="bg" style="text-align:center;margin:12px 0 4px">Did you feel befikr?</p>
+  <div id="stars" style="text-align:center;font-size:30px;letter-spacing:4px;margin-bottom:12px">${[1,2,3,4,5].map(i=>`<button data-star="${i}" aria-label="${i} stars" style="border:0;background:none;font-size:30px;color:#ddd;padding:0 2px">★</button>`).join('')}</div>
+  <button class="btn b-dk" data-go="0">Book tomorrow's drop</button>`}
+];
+const rows=[['Ananya S.','Sector 56','Home safe','ok'],['Priya K.','DLF Phase 4','Home safe','ok'],['Meera J.','Sohna Road','En route','go'],['Farah A.','Palam Vihar','Route alert','wr'],['Ritu M.','Sector 49','11:15 PM','wt'],['Kavya R.','MG Road','11:30 PM','wt']];
+const H=[
+ {id:'roster',nav:'Home',h:'HR sees every woman\'s drop, live',p:'One screen for all late drops tonight: pickup, en route, home safe or alert. No more calls and WhatsApp follow-ups with the cab vendor.',note:'Tap a row with a route alert.',
+  html:`<div class="tg">Befikr for HR · Acme Tech</div><h2>Tonight's drops</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px">
+   <div class="c pk" style="margin:0;text-align:center"><b style="font-size:24px">14</b><div class="mu">Women</div></div>
+   <div class="c pk" style="margin:0;text-align:center"><b style="font-size:24px">9</b><div class="mu">Home safe</div></div>
+   <div class="c ok" style="margin:0;text-align:center"><b style="font-size:24px">0</b><div class="mu">SOS</div></div></div>
+  ${rows.map(([n,a,s,c])=>`<div class="c ln row" style="justify-content:space-between;padding:10px 14px;margin-bottom:8px"${c==='wr'?' data-toast="Farah took a detour near Palam Vihar. Desk spoke to driver at 10:56 PM. Resolved."':''}><div><b>${n}</b><div class="mu">${a}</div></div><span class="chip ${c}">${s}</span></div>`).join('')}
+  <button class="btn b-dk" data-go="1">Monthly safety report</button>`},
+ {id:'report',nav:'Safety',h:'A monthly safety report HR can share upward',p:'Drops, on-time rate, SOS response time and every safety event, logged and closed. Useful for leadership reviews and night-shift compliance records.',note:'This report is part of what the company pays for.',
+  html:`<div class="tg">Befikr for HR · November</div><h2>Safety report</h2>
+  <div class="kp"><div class="c pk"><b>362</b><span class="mu">Night drops</span></div><div class="c pk"><b>96%</b><span class="mu">On-time pickups</span></div><div class="c pk"><b>42 s</b><span class="mu">SOS response</span></div><div class="c ok"><b>0</b><span class="mu">Open issues</span></div></div>
+  <div class="bg" style="font-size:15px;margin-bottom:8px">Safety events</div>
+  ${[['Route alerts',7],['Check-in calls',12],['SOS raised',1],['Wrong car reports',0]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${Math.max(v/12*42,1.5)}%"></i><b>${v}</b></div>`).join('')}
+  <div style="height:8px"></div><button class="btn b-dk" data-toast="Report ready. In the real app it downloads as a PDF.">Download report</button>
+  <button class="btn b-out" data-go="0">Back to tonight</button>`}
+];
+
+let view='rider',cur=0,timer;
+const $=id=>document.getElementById(id);
+const set=()=>view==='rider'?R:H;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+function render(){
+ const S=set();
+ $('pages').innerHTML=S.map((s,i)=>`<div class="pg${i===cur?' on':''}" aria-hidden="${i!==cur}">${s.html}</div>`).join('');
+ show(cur);
+}
+function show(i){
+ const S=set();cur=Math.max(0,Math.min(i,S.length-1));
+ document.querySelectorAll('.pg').forEach((p,k)=>{p.classList.toggle('on',k===cur);p.setAttribute('aria-hidden',k!==cur);p.inert=k!==cur;if(k===cur)p.scrollTop=0});
+ $('nav').innerHTML=navBar(S[cur].nav);
+ $('sideH').textContent=S[cur].h;$('sideP').textContent=S[cur].p;$('note').textContent=S[cur].note;
+ $('steps').innerHTML=S.map((s,k)=>`<li><button data-step="${k}" aria-current="${k===cur}"><em>${k+1}</em>${s.h}</button></li>`).join('');
+ $('prev').disabled=cur===0;$('next').textContent=cur===S.length-1?(view==='rider'?'See the HR view':'Start again'):'Next screen';
+ clearInterval(timer);
+ if(S[cur].id==='alert'){let n=60;const cd=$('cd');if(cd)cd.textContent=n;timer=setInterval(()=>{n=Math.max(0,n-1);const c=$('cd');if(c)c.textContent=n;if(!n){clearInterval(timer);toast('No reply, so Neha is calling you and Maa.')}},1000)}
+ try{localStorage.setItem('befikr-pos',view+':'+cur)}catch(e){}
+}
+function setView(v,i=0){view=v;cur=i;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));render()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-toast]');if(!t)return;
+ if(t.dataset.view)return setView(t.dataset.view);
+ if(t.dataset.step)return show(+t.dataset.step);
+ if(t.dataset.go)return show(+t.dataset.go);
+ if(t.dataset.toast)return toast(t.dataset.toast);
+ if(t.dataset.star){const n=+t.dataset.star;document.querySelectorAll('[data-star]').forEach(s=>s.style.color=+s.dataset.star<=n?'#F4B6C7':'#ddd');return toast(n>=4?'Thanks! Glad you felt befikr.':'Thanks. The desk will check what went wrong.')}
+ if(t.id==='prev')return show(cur-1);
+ if(t.id==='next'){if(cur<set().length-1)return show(cur+1);return view==='rider'?setView('hr'):setView('rider')}
+});
+document.addEventListener('change',e=>{if(e.target.classList.contains('ck')){const tk=e.target.nextElementSibling;tk.style.background=e.target.checked?'#141414':'#fff';tk.style.color=e.target.checked?'#fff':'transparent'}});
+let hold;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#sos')){hold=setTimeout(()=>toast('SOS sent to the safety desk, police and Maa.'),1200)}});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(hold)));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft'&&cur>0)show(cur-1)});
+
+let start=['rider',0];
+try{const s=(localStorage.getItem('befikr-pos')||'').split(':');if(s[0]==='rider'||s[0]==='hr')start=[s[0],+s[1]||0]}catch(e){}
+setView(start[0],start[1]);
+}
+</script>
+</body>
+</html>
